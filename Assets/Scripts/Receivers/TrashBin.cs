@@ -11,6 +11,7 @@ public class TrashBin : DropReceiver
     [SerializeField, Min(0.01f)] private float _swallowDuration = 0.25f;
 
     public event Action ItemDestroyed;
+    public event Action ItemStartedDestroying;
 
     public override bool CanReceive(DeskItem item)
     {
@@ -25,6 +26,8 @@ public class TrashBin : DropReceiver
     private IEnumerator ThrowAway(DeskItem item)
     {
         yield return item.Placement.AttachTo(_opening, Vector3.zero);
+        
+        ItemStartedDestroying?.Invoke();
         yield return Swallow(item.transform);
 
         Destroy(item.gameObject);

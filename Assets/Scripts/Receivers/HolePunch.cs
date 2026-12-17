@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ public class HolePunch : DropReceiver
     [SerializeField] private Transform _exit;
 
     private bool _isBusy;
+
+    public event Action Punched;
 
     public override bool CanReceive(DeskItem item)
     {
@@ -28,6 +31,7 @@ public class HolePunch : DropReceiver
         yield return _lever.Press();
 
         paper.Perforation.Punch();
+        Punched?.Invoke();
 
         yield return _lever.Raise();
         yield return paper.Placement.AttachTo(_exit, paperPosition);

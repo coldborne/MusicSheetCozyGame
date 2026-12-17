@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05740e8169b1c7ec6d4c7ef02bd1b63f, type: 3}
+  m_Name: Lullaby
+  m_EditorClassIdentifier: Assembly-CSharp::MusicPiece
+  _title: "\u041A\u043E\u043B\u044B\u0431\u0435\u043B\u044C\u043D\u0430\u044F"
+  _page: {fileID: 2800000, guid: d7e192d0cfdd44350831ec2095378d35, type: 3}
